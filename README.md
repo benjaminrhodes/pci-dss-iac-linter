@@ -83,6 +83,11 @@ COMPLIANCE GAPS FOUND: 3
   Issue: RDS instance must have storage encryption enabled
 ```
 
+## Use Cases and Explainer
+
+- [Example use cases](docs/use-cases.md): pre-deployment cloud review, compliance evidence, and secure-SDLC training.
+- [60-second explainer script](docs/explainer-script.md): a ready-to-record script, shot list, and LinkedIn caption.
+
 ## Testing
 
 ```bash
