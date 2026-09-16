@@ -1,8 +1,8 @@
 """Tests for CLI interface."""
 
-from pathlib import Path
-import tempfile
 import sys
+import tempfile
+from pathlib import Path
 
 
 class TestCLI:

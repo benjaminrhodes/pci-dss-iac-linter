@@ -1,8 +1,6 @@
 """PCI DSS control mapper."""
 
-from typing import List
 from dataclasses import dataclass
-
 
 PCI_CONTROLS = {
     "3.4": "Render cardholder data unreadable anywhere it is stored",
@@ -55,7 +53,7 @@ class PCIDSSMapper:
         self.controls = PCI_CONTROLS
         self.mapping = RESOURCE_CONTROL_MAPPING
 
-    def map_resource(self, resource) -> List[str]:
+    def map_resource(self, resource) -> list[str]:
         """Map a resource to PCI DSS controls."""
         resource_type = resource.type
 
@@ -72,7 +70,7 @@ class PCIDSSMapper:
 
         return []
 
-    def get_all_controls(self) -> List[str]:
+    def get_all_controls(self) -> list[str]:
         """Get all available PCI DSS controls."""
         return list(self.controls.keys())
 

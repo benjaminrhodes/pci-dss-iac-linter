@@ -1,7 +1,7 @@
 """Tests for Terraform parser."""
 
-from pathlib import Path
 import tempfile
+from pathlib import Path
 
 
 class TestTerraformParser:

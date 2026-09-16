@@ -1,9 +1,9 @@
 """Terraform parser for .tf files."""
 
 import re
-from pathlib import Path
 from dataclasses import dataclass, field
-from typing import List, Dict, Any
+from pathlib import Path
+from typing import Any
 
 
 @dataclass
@@ -12,7 +12,7 @@ class TerraformResource:
 
     type: str
     name: str
-    attributes: Dict[str, Any] = field(default_factory=dict)
+    attributes: dict[str, Any] = field(default_factory=dict)
 
 
 class TerraformParser:
@@ -24,7 +24,7 @@ class TerraformParser:
 
     ATTRIBUTE_PATTERN = re.compile(r"^\s*(\w+)\s*=\s*(.+?)$", re.MULTILINE)
 
-    def parse(self, file_path: str) -> List[TerraformResource]:
+    def parse(self, file_path: str) -> list[TerraformResource]:
         """Parse a single Terraform file."""
         path = Path(file_path)
         if not path.exists():
@@ -33,7 +33,7 @@ class TerraformParser:
         content = path.read_text()
         return self._parse_content(content)
 
-    def parse_directory(self, directory: str) -> List[TerraformResource]:
+    def parse_directory(self, directory: str) -> list[TerraformResource]:
         """Parse all .tf files in a directory."""
         resources = []
         path = Path(directory)
@@ -43,7 +43,7 @@ class TerraformParser:
 
         return resources
 
-    def _parse_content(self, content: str) -> List[TerraformResource]:
+    def _parse_content(self, content: str) -> list[TerraformResource]:
         """Parse Terraform content string."""
         resources = []
 
@@ -60,7 +60,7 @@ class TerraformParser:
 
         return resources
 
-    def _parse_attributes(self, block: str) -> Dict[str, Any]:
+    def _parse_attributes(self, block: str) -> dict[str, Any]:
         """Parse resource attributes including nested blocks."""
         attributes = {}
 
@@ -89,7 +89,7 @@ class TerraformParser:
         if value.lower() in ("true", "false"):
             return value.lower() == "true"
 
-        if value.startswith("{") or value.startswith("["):
+        if value.startswith(("{", "[")):
             return value
 
         return value

@@ -1,7 +1,6 @@
 """Compliance gap detection."""
 
 from dataclasses import dataclass
-from typing import List
 
 
 @dataclass
@@ -21,7 +20,7 @@ class ComplianceChecker:
     def __init__(self):
         self.rules = self._build_rules()
 
-    def _build_rules(self) -> List[dict]:
+    def _build_rules(self) -> list[dict]:
         """Build compliance rules."""
         return [
             {
@@ -77,7 +76,7 @@ class ComplianceChecker:
             },
         ]
 
-    def check_resource(self, resource) -> List[ComplianceGap]:
+    def check_resource(self, resource) -> list[ComplianceGap]:
         """Check a single resource for compliance gaps."""
         gaps = []
         resource_type = resource.type
@@ -97,7 +96,7 @@ class ComplianceChecker:
         attributes = resource.attributes
         attr = rule.get("attribute")
 
-        if "required" in rule and rule["required"]:
+        if rule.get("required"):
             has_attr = attr in attributes and attributes[attr]
             if not has_attr:
                 return ComplianceGap(
@@ -152,7 +151,7 @@ class ComplianceChecker:
 
         return None
 
-    def check_resources(self, resources: list) -> List[ComplianceGap]:
+    def check_resources(self, resources: list) -> list[ComplianceGap]:
         """Check multiple resources for compliance gaps."""
         all_gaps = []
         for resource in resources:

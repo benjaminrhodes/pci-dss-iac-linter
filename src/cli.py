@@ -1,12 +1,12 @@
 """CLI interface."""
 
-import sys
 import argparse
+import sys
 from pathlib import Path
 
-from src.parser import TerraformParser
-from src.mapper import PCIDSSMapper
 from src.compliance import ComplianceChecker
+from src.mapper import PCIDSSMapper
+from src.parser import TerraformParser
 
 
 def main():

@@ -44,8 +44,8 @@ pip install -e ".[dev]"
 Scan a Terraform file or directory:
 
 ```bash
-python -m src.cli path/to/main.tf --show-controls
-python -m src.cli path/to/terraform-directory
+pci-dss-lint path/to/main.tf --show-controls
+pci-dss-lint path/to/terraform-directory
 ```
 
 Example intentionally risky Terraform:
